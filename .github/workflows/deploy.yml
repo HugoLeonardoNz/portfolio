@@ -60,6 +60,9 @@ jobs:
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 git /repo --no-banner --redact
 
   build:
+    permissions:
+      contents: read
+      pages: read
     needs: seguranca
     runs-on: ubuntu-latest
     steps:
