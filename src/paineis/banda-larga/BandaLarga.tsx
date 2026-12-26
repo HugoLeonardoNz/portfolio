@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { COR, rampa } from "../cores";
 import { Barras, Figura, LinhaDica, Linhas, Opcoes, type Serie } from "../graficos";
-import { Moldura, Secao } from "../Moldura";
+import { Auditado, Decisoes, Moldura, Secao } from "../Moldura";
 import { dataCurta, json, linhas, MESES, mesCurto, num, pct, useDados } from "../util";
 import { Mapa } from "./Mapa";
 
@@ -9,18 +9,19 @@ const REPO = "https://github.com/HugoLeonardoNz/banda-larga-pipeline";
 interface Brasil { mes: string; acessos: number; fibra: number; pequenos: number; prestadoras: number; provisorio: boolean; diferenca: number }
 interface Uf { uf: string; acessos: number; fibra: number; pequenos: number }
 interface Concorrente { concorrente: string; acessos: number; parte: number; top10: boolean }
-interface Municipio { cod: string; nome: string; uf: string; acessos: number; fibra: number; pequenos: number; hhi: number; concorrentes: number; lider: string; parte_lider: number; densidade: number | null }
+interface Municipio { cod: string; nome: string; uf: string; acessos: number; fibra: number; pequenos: number; hhi: number; concorrentes: number; lider: string; parte_lider: number; densidade: number | null; instavel: boolean; mediana_6m: number | null }
 interface Execucao { inicio: string; status: "sucesso" | "alerta" | "falha"; duracao_s: number; testes_ok?: number; testes_alerta?: number; linhas_bronze?: number }
-interface Dados { brasil: Brasil[]; uf: Uf[]; concorrente: Concorrente[]; municipio: Municipio[]; malha: Int16Array; saude: Execucao[] }
+interface Dados { brasil: Brasil[]; uf: Uf[]; concorrente: Concorrente[]; municipio: Municipio[]; malha: Int16Array; saude: Execucao[]; auditado: Auditado }
 
 const P = "/dados/banda-larga";
 async function buscar(): Promise<Dados> {
-  const [b, bin, saude] = await Promise.all([
+  const [b, bin, saude, auditado] = await Promise.all([
     json<Record<string, never>>(`${P}/banda-larga.json`),
     fetch(`${P}/malha.bin`).then((r) => { if (!r.ok) throw new Error("malha"); return r.arrayBuffer(); }),
     json<Execucao[]>(`${P}/saude.json`),
+    json<Auditado>(`${P}/auditoria.json`),
   ]);
-  return { brasil: linhas<Brasil>(b.brasil), uf: linhas<Uf>(b.uf), concorrente: linhas<Concorrente>(b.concorrente), municipio: linhas<Municipio>(b.municipio), malha: new Int16Array(bin), saude };
+  return { brasil: linhas<Brasil>(b.brasil), uf: linhas<Uf>(b.uf), concorrente: linhas<Concorrente>(b.concorrente), municipio: linhas<Municipio>(b.municipio), malha: new Int16Array(bin), saude, auditado };
 }
 const mesLongo = (m: string) => `${MESES[Number(m.slice(5)) - 1]}/${m.slice(0, 4)}`;
 
@@ -57,6 +58,7 @@ function Painel({ d }: { d: Dados }) {
         <Onde m={d.municipio} malha={d.malha} />
         <Virada b={d.brasil} />
         <Quem c={d.concorrente} uf={d.uf} />
+        <Entrar m={d.municipio} />
         <ComoFoiFeito d={d} />
       </main>
     </>
@@ -118,6 +120,7 @@ function Onde({ m, malha }: { m: Municipio[]; malha: Int16Array }) {
                   <div><dt>Com provedor pequeno</dt><dd>{pct(s.pequenos)}</dd></div>
                   <div><dt>Acessos</dt><dd>{num(s.acessos)}</dd></div>
                 </dl>
+                {s.instavel && s.mediana_6m !== null && <p className="aviso">Leitura instável: nos seis meses anteriores o normal aqui eram {num(s.mediana_6m)} acessos. Salto assim costuma ser provedor que atrasou ou mudou a declaração, não mercado.</p>}
               </div>
             )}
           </div>
@@ -158,17 +161,46 @@ function Quem({ c, uf }: { c: Concorrente[]; uf: Uf[] }) {
   const ordem = [...uf].sort((a, b) => b[por] - a[por]);
   return (
     <Secao titulo="Quem são">
-      <div className="dupla">
+      <div className="pilha">
         <Figura titulo={demais ? `Fora das dez maiores, os provedores pequenos somam ${pct(demais.parte)}` : "As dez maiores"}
           nota="As dez maiores empresas do país e a parte de cada uma nos acessos. Empresas do mesmo grupo contam juntas.">
           <Barras itens={nomeadas.map((x) => ({ id: x.concorrente, nome: x.concorrente, v: x.parte }))} valor={(v) => pct(v, 1)} detalhe={(id) => `${num(c.find((x) => x.concorrente === id)!.acessos / 1e6, 1)} mi`} />
         </Figura>
         <Figura titulo={por === "pequenos" ? `O provedor pequeno só é minoria em ${new Intl.ListFormat("pt-BR").format(minoria)}` : `${menor.uf} é o estado com menos fibra: ${pct(menor.fibra)}`} nota="Por estado, do maior para o menor.">
           <div className="fig-controle"><Opcoes rotulo="Medir" valor={por} mudar={setPor} opcoes={[{ v: "pequenos", nome: "Provedor pequeno" }, { v: "fibra", nome: "Fibra" }]} /></div>
-          <Barras itens={ordem.map((x) => ({ id: x.uf, nome: x.uf, v: x[por] }))} valor={(v) => pct(v)} />
+          <div className="em-colunas"><Barras itens={ordem.map((x) => ({ id: x.uf, nome: x.uf, v: x[por] }))} valor={(v) => pct(v)} /></div>
         </Figura>
       </div>
     </Secao>
+  );
+}
+
+/** Onde uma empresa manda, a fibra não chegou e já há clientes para disputar. */
+function Entrar({ m }: { m: Municipio[] }) {
+  const firmes = m.filter((x) => !x.instavel);
+  const alvo = firmes.filter((x) => x.parte_lider > 0.5 && x.fibra < 0.5 && x.acessos >= 2000).sort((a, b) => b.acessos * (1 - b.fibra) - a.acessos * (1 - a.fibra));
+  const semFibra = alvo.reduce((s, x) => s + x.acessos * (1 - x.fibra), 0);
+  const satelite = alvo.filter((x) => x.lider === "Starlink"), cabo = alvo.filter((x) => x.lider !== "Starlink");
+  const disputado = firmes.filter((x) => x.acessos >= 2000 && x.parte_lider < 0.3 && x.fibra > 0.9).length;
+  if (!cabo.length || !satelite.length) return null;
+  return (
+    <>
+      <Secao titulo="Onde entrar primeiro" nota="Três filtros sobre o mapa: uma empresa com mais da metade dos acessos, menos da metade em fibra e pelo menos 2 mil acessos ativos. Cidade com leitura instável fica de fora. O dado não diz quanto custa chegar lá, e boa parte da lista é Amazônia.">
+        <Figura titulo={`${num(alvo.length)} cidades passam nos três filtros, com ${num(semFibra / 1000)} mil acessos ainda fora da fibra`} nota="As dez com mais acessos para converter.">
+          <div className="rola"><table className="tab-entrar">
+            <thead><tr><th scope="col">Município</th><th scope="col">UF</th><th scope="col">Quem manda</th><th scope="col">Parte dela</th><th scope="col">Fibra</th><th scope="col">Sem fibra</th></tr></thead>
+            <tbody>{alvo.slice(0, 10).map((x) => (
+              <tr key={x.cod}><td>{x.nome}</td><td>{x.uf}</td><td>{x.lider}</td><td>{pct(x.parte_lider)}</td><td>{pct(x.fibra)}</td><td>{num(x.acessos * (1 - x.fibra))}</td></tr>
+            ))}</tbody>
+          </table></div>
+        </Figura>
+      </Secao>
+      <Decisoes itens={[
+        { faca: `Expansão comum: começar por ${cabo[0].nome} (${cabo[0].uf})`, porque: <>Em <b>{num(cabo.length)}</b> das {num(alvo.length)} cidades quem manda é um provedor de rede em terra: já dá para operar ali, falta trocar a tecnologia. Só em {cabo[0].nome} são <b>{num(cabo[0].acessos * (1 - cabo[0].fibra))}</b> acessos sem fibra.</> },
+        { faca: "Tratar o resto como projeto de rede longa", porque: <>Nas outras <b>{num(satelite.length)}</b>, a líder é a Starlink. Quando o satélite passa da metade, a barreira costuma ser levar o cabo até a cidade, não o cliente. A conta ali começa pelo transporte.</> },
+        { faca: "Não disputar só com fibra onde ela já é regra", porque: <>Em <b>{num(disputado)}</b> cidades a fibra passa de 90% e ninguém tem 30% dos acessos. Ali a tecnologia não diferencia; sobra preço e atendimento, que este dado não mede.</> },
+      ]} />
+    </>
   );
 }
 
@@ -192,7 +224,9 @@ function ComoFoiFeito({ d }: { d: Dados }) {
         <div><dt>Duração</dt><dd>{num(u.duracao_s)} s</dd></div>
         <div><dt>Mês de referência</dt><dd>{mesLongo(firme.mes)}</dd></div>
       </dl>
-      <p className="ressalva">Fonte: Anatel, Dados Abertos (acessos de banda larga fixa). Malha municipal: IBGE.</p>
+      <Auditado a={d.auditado} repo={REPO} />
+      <p className="ressalva">Fonte: Anatel, Dados Abertos (acessos de banda larga fixa). Malha municipal: IBGE. Nos municípios não entram chips de máquina (M2M), que não são cliente de internet; nos totais do país e dos estados entram, como na conta oficial. Cada empresa declara os próprios acessos: em {num(d.municipio.filter((x) => x.instavel).length)} municípios o total
+        ficou mais de 25% longe do normal dos seis meses anteriores, e a ficha deles avisa. Lugar com poucos acessos oscila mais.</p>
     </Secao>
   );
 }

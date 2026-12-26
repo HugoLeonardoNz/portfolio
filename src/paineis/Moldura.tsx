@@ -31,3 +31,23 @@ export function Secao({ titulo, nota, children }: { titulo: string; nota?: React
     </section>
   );
 }
+
+/** O fecho do painel: o que alguém faria na segunda-feira com o que acabou de ler. */
+export function Decisoes({ itens }: { itens: { faca: string; porque: ReactNode }[] }) {
+  return (
+    <Secao titulo="O que fazer com isso">
+      <ol className="decisoes">{itens.map((x) => <li key={x.faca}><h3>{x.faca}</h3><p>{x.porque}</p></li>)}</ol>
+    </Secao>
+  );
+}
+
+export interface Auditado { feita_em: string; conferencias: number; bateram: number }
+/** Resultado de `auditoria.py`, que refaz os números sem usar o pipeline. */
+export function Auditado({ a, repo }: { a: Auditado; repo: string }) {
+  return (
+    <p className="auditado">
+      <b>{a.bateram} de {a.conferencias} conferências bateram.</b> Um segundo programa refaz os números desta página a partir do dado bruto, sem usar o pipeline.{" "}
+      <a href={`${repo}/blob/main/auditoria.py`} target="_blank" rel="noopener noreferrer">Ver como</a>
+    </p>
+  );
+}

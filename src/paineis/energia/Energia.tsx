@@ -4,7 +4,7 @@ import { COR } from "../cores";
 import { comSinal, dataCurta, MESES, mesCurto, num, pct, somar, useDados } from "../util";
 import { buscar, type Dados, type Fonte } from "./dados";
 import { EFICIENCIA, simular } from "./simulador";
-import { Moldura, Secao } from "../Moldura";
+import { Auditado, Decisoes, Moldura, Secao } from "../Moldura";
 
 const REPO = "https://github.com/HugoLeonardoNz/energia-cortada";
 type FiltroFonte = "todas" | Fonte;
@@ -91,6 +91,7 @@ function Painel({ d }: { d: Dados }) {
         </>}
         <Bateria d={d} anoFinal={anoFinal} />
         <Auditoria d={d} />
+        <Agir d={d} ano={anoFinal} />
         <ComoFoiFeito d={d} />
       </main>
     </>
@@ -229,20 +230,20 @@ function Bateria({ d, anoFinal }: { d: Dados; anoFinal: number }) {
   const [ano, setAno] = useState(anoFinal);
   const [rede, setRede] = useState(false);
 
-  const { serie, inicio } = useMemo(() => {
+  const { serie, trava, inicio } = useMemo(() => {
     const t0 = Date.parse(`${d.meta.serie_inicio}Z`);
     const pos = (a: number) => Math.max(0, Math.min(d.meta.serie_n, (Date.UTC(a, 0, 1) - t0) / 1_800_000));
     const i = pos(ano), f = pos(ano + 1);
     const s = new Float32Array(f - i);
     for (let k = 0; k < s.length; k++) s[k] = d.energetico[i + k] + (rede ? d.rede[i + k] : 0);
-    return { serie: s, inicio: t0 + i * 1_800_000 };
+    return { serie: s, trava: rede ? undefined : d.rede.subarray(i, f), inicio: t0 + i * 1_800_000 };
   }, [d, ano, rede]);
 
-  const r = useMemo(() => simular(serie, gw, horas, true), [serie, gw, horas]);
+  const r = useMemo(() => simular(serie, gw, horas, true, trava), [serie, trava, gw, horas]);
   const curva = useMemo(() => Array.from({ length: MAX_GW + 1 }, (_, g) => {
-    const x = simular(serie, g, horas);
+    const x = simular(serie, g, horas, false, trava);
     return x.cortado ? x.guardado / x.cortado : 0;
-  }), [serie, horas]);
+  }), [serie, trava, horas]);
   const diasNoAno = serie.length / 48;
 
   // A semana que contém o dia de maior corte: o caso difícil, não o bonito.
@@ -344,6 +345,26 @@ function Auditoria({ d }: { d: Dados }) {
   );
 }
 
+/** Sempre o ano mais novo e todas as fontes: é recomendação, não filtro. */
+function Agir({ d, ano }: { d: Dados; ano: number }) {
+  const doAno = d.mensal.filter((m) => m.mes.startsWith(`${ano}`));
+  const total = soma(doAno, (m) => m.cortado), parte = (r: string) => soma(doAno.filter((m) => m.razao === r), (m) => m.cortado) / (total || 1);
+  const horas = d.hora.filter((h) => h.mes.startsWith(`${ano}`) && h.razao === "ENE");
+  const janela = soma(horas.filter((h) => h.hora >= 8 && h.hora < 14), (h) => h.cortado) / (soma(horas, (h) => h.cortado) || 1);
+  const bateria = useMemo(() => {
+    const i = Math.max(0, (Date.UTC(ano, 0, 1) - Date.parse(`${d.meta.serie_inicio}Z`)) / 1_800_000);
+    const s = d.energetico.subarray(i), t = d.rede.subarray(i);
+    return [5, 10, 20].map((g) => { const x = simular(s, g, 4, false, t); return { g, f: x.guardado / (x.cortado || 1) }; });
+  }, [d, ano]);
+  return (
+    <Decisoes itens={[
+      { faca: "Guardar ou deslocar energia, antes de contar com linha nova", porque: <>Sobra de energia responde por <b>{pct(parte("ENE"))}</b> do corte de {ano}. Linha indisponível, só <b>{pct(parte("REL"))}</b>. Transmissão resolve a parte menor do problema.</> },
+      { faca: "Levar consumo flexível para a manhã", porque: <><b>{pct(janela)}</b> da sobra cai entre 8h e 14h. Indústria, bombeamento e recarga nessa janela aproveitam energia que hoje se perde, sem usina nova. Quanto dá para deslocar, este dado não diz.</> },
+      { faca: "Dimensionar a bateria pela curva, não pelo pico", porque: <>Com 4 horas de duração, 5 GW guardam <b>{pct(bateria[0].f)}</b> da sobra, 10 GW guardam <b>{pct(bateria[1].f)}</b> e 20 GW, <b>{pct(bateria[2].f)}</b>. Dobrar o tamanho não dobra o resultado: o preço de cada GW precisa ser comparado com o que ele acrescenta.</> },
+    ]} />
+  );
+}
+
 function ComoFoiFeito({ d }: { d: Dados }) {
   const u = d.saude[d.saude.length - 1];
   const situacao = { sucesso: "Tudo certo", alerta: "Certo, com aviso", falha: "Falhou" }[u.status];
@@ -363,6 +384,7 @@ function ComoFoiFeito({ d }: { d: Dados }) {
         <div><dt>Duração</dt><dd>{num(u.duracao_s)} s</dd></div>
         <div><dt>Dado até</dt><dd>{dataCurta(d.meta.ate)}</dd></div>
       </dl>
+      <Auditado a={d.auditado} repo={REPO} />
       <p className="ressalva">Fonte: ONS, Dados Abertos (restrição de operação de usinas eólicas e fotovoltaicas, balanço de energia e custo marginal de operação).
         Corte é a Geração Não Realizada Apurada Final, a mesma que a ONS envia para liquidação. Horário de Brasília.</p>
     </Secao>

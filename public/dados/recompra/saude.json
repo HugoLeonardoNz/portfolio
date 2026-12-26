@@ -26,5 +26,33 @@
   "erro_medio_ritmo": 1.677,
   "status": "sucesso",
   "duracao_s": 9.2
+ },
+ {
+  "run_id": "391a55dc0924",
+  "inicio": "2026-12-26T17:45:24+00:00",
+  "gatilho": "local",
+  "etapas_s": {
+   "ingestao": 0.0,
+   "dbt": 9.9,
+   "publicacao": 0.7
+  },
+  "linhas_bronze": 1067371,
+  "modelos_ok": 8,
+  "testes_ok": 13,
+  "testes_alerta": 0,
+  "testes_falha": 0,
+  "erros": 0,
+  "problemas": [],
+  "clientes": 4935,
+  "voltaram": 2568,
+  "semanas": 26.1,
+  "compras_previstas": 7584,
+  "compras_reais": 7736,
+  "receita_prevista": 3600655,
+  "receita_real": 4288933,
+  "erro_medio_modelo": 1.042,
+  "erro_medio_ritmo": 1.676,
+  "status": "sucesso",
+  "duracao_s": 10.7
  }
 ]

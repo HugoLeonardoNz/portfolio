@@ -46,66 +46,25 @@ porque o número já ficou errado uma vez — o cartão de compartilhamento anun
 | Lucide React | Ícones |
 | Pillow (Python) | Geração do cartão de compartilhamento e das miniaturas |
 
-**Não há framework de CSS.** O estilo é inline, a partir dos tokens de
-[`src/theme.ts`](src/theme.ts) (`C` cores, `F` fontes, `R` raios, `S` espaços),
-mais as classes `hl-*` de [`GlobalStyles.tsx`](src/components/GlobalStyles.tsx)
-para o que estilo inline não alcança: media query, pseudo-elemento, `:hover`,
-`:focus-visible` e `prefers-reduced-motion`.
-
-O Tailwind saiu em 2026-09-02. Ele estava instalado e importado, mas **nenhuma
-classe utilitária era usada** — a folha publicada de 9,3 kB era só o preflight
-dele. O que o preflight de fato fazia nesta página foi portado explícito para
-[`src/index.css`](src/index.css), e o CSS caiu para 0,46 kB.
+**Não há framework de CSS nem biblioteca de gráfico.** Os estilos são folhas
+próprias ([`src/estilo.css`](src/estilo.css) no site,
+[`src/paineis/painel.css`](src/paineis/painel.css) nos painéis) e os gráficos
+saem de [`src/paineis/graficos.tsx`](src/paineis/graficos.tsx).
 
 ---
 
 ## Estrutura
 
 ```
-portfolio/
-├── index.html              — meta tags, Open Graph e og:image:alt (fonte da
-│                             contagem de testes que o site reivindica)
-├── energia/, recompra/, banda-larga/ — a página HTML de cada painel
-├── vite.config.ts          — base do domínio e CSP injetada na build
-├── public/
-│   ├── hugo-foto-v2.webp
-│   ├── og-card-v6.png      — cartão de compartilhamento, gerado por tools/
-│   ├── favicon.svg
-│   ├── icons.svg
-│   └── telas/              — miniaturas dos projetos
-│   └── dados/              — cópia de reserva dos dados dos painéis
-├── docs/img/               — imagens do README
-├── tools/                  — ver seção abaixo
-├── .github/workflows/
-│   └── deploy.yml          — conferência de alinhamento, build e Pages
-└── src/
-    ├── main.tsx
-    ├── paineis/            — kit de gráficos e os três painéis
-    ├── App.tsx
-    ├── Index.tsx           — monta as seções na ordem da página
-    ├── motion.ts           — movimento de rolagem (cabeçalhos, cartões,
-    │                         trajetória, faixa); nada roda com "reduzir movimento"
-    ├── index.css           — reset (o que restou do preflight do Tailwind)
-    ├── theme.ts            — tokens: C, F, R, S
-    ├── data/
-    │   ├── projects.ts     — os cartões; fonte da conferência de repos
-    │   └── content.ts      — textos de bio, serviços e experiência
-    └── components/
-        ├── GlobalStyles.tsx — classes hl-*, media queries e movimento
-        ├── Topbar.tsx       — barra superior fixa (60px) com progresso
-        ├── Hero.tsx         — nome, foto, credencial e inventário
-        ├── Ticker.tsx       — faixa de tecnologias
-        ├── Sobre.tsx        — bio e ficha
-        ├── OQueEntrego.tsx  — entregas
-        ├── Skills.tsx       — stack por categoria
-        ├── Projects.tsx     — cartões, filtro por tecnologia e selos
-        ├── Experience.tsx   — trajetória
-        ├── Contact.tsx      — contato
-        ├── Footer.tsx
-        └── ui/
-            ├── SectionHead.tsx    — cabeçalho de seção
-            ├── Telas.tsx          — miniatura navegável do projeto
-            └── Marcas.tsx
+index.html                         página inicial, Open Graph
+energia/, recompra/, banda-larga/  a página HTML de cada painel
+public/dados/                      cópia de reserva dos dados dos painéis
+public/telas/                      miniaturas dos cartões
+src/data/projects.ts               os cartões; fonte da conferência de repositórios
+src/components/                    seções da página inicial
+src/paineis/                       kit de gráficos e os três painéis
+tools/                             ver abaixo
+.github/workflows/deploy.yml       conferência, busca de dados, build e Pages
 ```
 
 ---
@@ -133,7 +92,7 @@ refeitos quando o projeto muda.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/portfolio/
+npm run dev        # http://localhost:5173/
 npm run build
 npm run preview
 npx eslint src     # o CI reprova com qualquer aviso
@@ -148,28 +107,22 @@ GITHUB_TOKEN=$(gh auth token) python tools/conferir_repos.py
 
 ---
 
-## Seções
+## Painéis
 
-| Seção | Conteúdo |
-|---|---|
-| `#hero` | Nome, foto, tempo de casa e o inventário do que o portfólio contém |
-| — | Faixa de tecnologias |
-| `#sobre` | Bio e ficha profissional |
-| `#servicos` | O que entrego |
-| `#habilidades` | Stack por categoria |
-| `#projetos` | 9 cartões — 8 públicos e 1 privado — com filtro por tecnologia |
-| `#experiencia` | Trajetória: Jr → Pleno na Speed Fibra, e formação |
-| `#contato` | E-mail, LinkedIn e GitHub |
+Cada painel responde uma pergunta, fecha com o que fazer com a resposta e diz os
+próprios limites. Os números de cada um são refeitos do dado bruto por um segundo
+programa (`auditoria.py`, no repositório do projeto), e o resultado aparece na página.
 
-Cada cartão de projeto carrega **dois selos**, porque são perguntas diferentes:
-o da esquerda diz se dá para **abrir** o repositório; o da direita, de onde vem
-o dado — **sintético, observado ou de produção**. Um projeto pode ser público e
-sintético ao mesmo tempo.
+| Painel | Pergunta | Repositório |
+|---|---|---|
+| `/energia/` | Quanto vento e sol o Brasil manda desligar, e o que uma bateria salvaria? | `energia-cortada` |
+| `/recompra/` | Quais clientes voltam a comprar nos próximos seis meses? | `recompra-ecommerce` |
+| `/banda-larga/` | Quem levou fibra a cada município, e onde falta escolha? | `banda-larga-pipeline` |
 
 ---
 
 ## Autor
 
-**Hugo Nazário** · Analista de Dados Pleno · Speed Fibra · Santa Luzia, MG
+**Hugo Nazário** · Analista de Dados Pleno · Santa Luzia, MG
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hugo%20Naz%C3%A1rio-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/hugo-nazario/)
 [![GitHub](https://img.shields.io/badge/GitHub-HugoLeonardoNz-181717?style=flat&logo=github)](https://github.com/HugoLeonardoNz)

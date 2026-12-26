@@ -1,0 +1,119 @@
+{
+ "feita_em": "2026-12-26",
+ "conferencias": 16,
+ "bateram": 16,
+ "itens": [
+  {
+   "item": "Brasil: meses na série",
+   "publicado": 94,
+   "refeito": 94.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Brasil: maior diferença em acessos",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Brasil: maior diferença na parte da fibra",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0001,
+   "ok": true
+  },
+  {
+   "item": "Brasil: maior diferença na parte dos pequenos",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0001,
+   "ok": true
+  },
+  {
+   "item": "Anatel: maior diferença para o total oficial",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Mês de referência (posição na série)",
+   "publicado": 91,
+   "refeito": 91.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: quantidade",
+   "publicado": 5571,
+   "refeito": 5571.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com acessos diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com fibra diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com pequenos diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com parte da líder diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com HHI diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com concorrentes diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Municípios: linhas com leitura instável diferente",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Estados: maior diferença em qualquer medida",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0001,
+   "ok": true
+  },
+  {
+   "item": "Dez maiores: maior diferença em acessos",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  }
+ ]
+}

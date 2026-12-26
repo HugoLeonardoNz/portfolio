@@ -285,5 +285,81 @@
   "status": "sucesso",
   "fim": "2026-12-26T01:07:32+00:00",
   "duracao_s": 62.6
+ },
+ {
+  "run_id": "9f15501703a2",
+  "inicio": "2026-12-26T17:45:38+00:00",
+  "gatilho": "local",
+  "commit": null,
+  "etapas_s": {
+   "ingestao": 0.6,
+   "dbt": 41.3,
+   "publicacao": 0.2
+  },
+  "fonte_last_modified": "Wed, 02 Dec 2026 10:34:50 GMT",
+  "mb_baixados": 0.0,
+  "mb_fonte": 1087.1,
+  "arquivos_carregados": 0,
+  "arquivos_pulados": 9,
+  "arquivos_novos": [],
+  "linhas_bronze": 48448975,
+  "modelos_ok": 12,
+  "testes_ok": 42,
+  "testes_alerta": 0,
+  "testes_falha": 0,
+  "erros": 0,
+  "problemas": [],
+  "linhas_gold": {
+   "mart_brasil_mensal": 94,
+   "mart_meio_acesso_mensal": 499,
+   "mart_uf_mensal": 2538,
+   "mart_municipios": 5571,
+   "mart_concorrentes": 997
+  },
+  "ultima_competencia": "2026-08-01",
+  "acessos_ultima_competencia": 58935827,
+  "diferenca_oficial": 0,
+  "dias_desde_ultima_competencia": 147,
+  "status": "sucesso",
+  "fim": "2026-12-26T17:46:21+00:00",
+  "duracao_s": 42.8
+ },
+ {
+  "run_id": "e4e8098ecf9e",
+  "inicio": "2026-12-26T17:51:06+00:00",
+  "gatilho": "local",
+  "commit": null,
+  "etapas_s": {
+   "ingestao": 0.8,
+   "dbt": 45.0,
+   "publicacao": 0.1
+  },
+  "fonte_last_modified": "Wed, 02 Dec 2026 10:34:50 GMT",
+  "mb_baixados": 0.0,
+  "mb_fonte": 1087.1,
+  "arquivos_carregados": 0,
+  "arquivos_pulados": 9,
+  "arquivos_novos": [],
+  "linhas_bronze": 48448975,
+  "modelos_ok": 12,
+  "testes_ok": 42,
+  "testes_alerta": 0,
+  "testes_falha": 0,
+  "erros": 0,
+  "problemas": [],
+  "linhas_gold": {
+   "mart_brasil_mensal": 94,
+   "mart_meio_acesso_mensal": 499,
+   "mart_uf_mensal": 2538,
+   "mart_municipios": 5571,
+   "mart_concorrentes": 997
+  },
+  "ultima_competencia": "2026-08-01",
+  "acessos_ultima_competencia": 58935827,
+  "diferenca_oficial": 0,
+  "dias_desde_ultima_competencia": 147,
+  "status": "sucesso",
+  "fim": "2026-12-26T17:51:52+00:00",
+  "duracao_s": 46.3
  }
 ]

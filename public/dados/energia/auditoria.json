@@ -1,0 +1,294 @@
+{
+ "feita_em": "2026-12-26",
+ "conferencias": 41,
+ "bateram": 41,
+ "itens": [
+  {
+   "item": "Meia hora × conjunto repetida na fonte",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Cortado em 2023 (GWh)",
+   "publicado": 1653.6,
+   "refeito": 1653.5814,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "Cortado em 2024 (GWh)",
+   "publicado": 6740.3,
+   "refeito": 6740.3181,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "Cortado em 2025 (GWh)",
+   "publicado": 23537.9,
+   "refeito": 23537.9308,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "Cortado em 2026 (GWh)",
+   "publicado": 28902.8,
+   "refeito": 28902.8129,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "Mês × fonte × UF × motivo: maior diferença (GWh)",
+   "publicado": 0,
+   "refeito": 0.005,
+   "folga": 0.02,
+   "ok": true
+  },
+  {
+   "item": "Mês × hora × motivo: maior diferença (GWh)",
+   "publicado": 0,
+   "refeito": 0.0005,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "Dia × fonte: maior diferença (GWh)",
+   "publicado": 0,
+   "refeito": 0.005,
+   "folga": 0.02,
+   "ok": true
+  },
+  {
+   "item": "Conjuntos de usinas que não batem",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Conjuntos de usinas: quantidade",
+   "publicado": 822,
+   "refeito": 822.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "Carga do país por dia: maior diferença (GW)",
+   "publicado": 0,
+   "refeito": 0.005,
+   "folga": 0.006,
+   "ok": true
+  },
+  {
+   "item": "Corte com custo de até R$ 1: maior diferença (GWh)",
+   "publicado": 0,
+   "refeito": 0.0005,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "Série do simulador: maior diferença (MW)",
+   "publicado": 0,
+   "refeito": 0.5,
+   "folga": 0.51,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: erro da minha curva",
+   "publicado": 0.143,
+   "refeito": 0.143,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: erro da ONS",
+   "publicado": 0.1543,
+   "refeito": 0.1543,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: cortado pela ONS na comparação (GWh)",
+   "publicado": 850.2,
+   "refeito": 850.2264,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: cortado pela minha curva (GWh)",
+   "publicado": 1025.8,
+   "refeito": 1025.8151,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: erro da minha curva",
+   "publicado": 0.1897,
+   "refeito": 0.1897,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: erro da ONS",
+   "publicado": 0.1886,
+   "refeito": 0.1886,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: cortado pela ONS na comparação (GWh)",
+   "publicado": 3234.8,
+   "refeito": 3234.7958,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: cortado pela minha curva (GWh)",
+   "publicado": 3283.1,
+   "refeito": 3283.0743,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2023: erro da minha curva",
+   "publicado": 0.1065,
+   "refeito": 0.1065,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2023: erro da ONS",
+   "publicado": 0.1298,
+   "refeito": 0.1298,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2023: cortado pela ONS na comparação (GWh)",
+   "publicado": 1001.5,
+   "refeito": 1001.4692,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2023: cortado pela minha curva (GWh)",
+   "publicado": 1121.9,
+   "refeito": 1121.9404,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: erro da minha curva",
+   "publicado": 0.1413,
+   "refeito": 0.1413,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: erro da ONS",
+   "publicado": 0.1363,
+   "refeito": 0.1363,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: cortado pela ONS na comparação (GWh)",
+   "publicado": 5445.7,
+   "refeito": 5445.7287,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: cortado pela minha curva (GWh)",
+   "publicado": 5253.1,
+   "refeito": 5253.0882,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2024: erro da minha curva",
+   "publicado": 0.1289,
+   "refeito": 0.1289,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2024: erro da ONS",
+   "publicado": 0.1338,
+   "refeito": 0.1338,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2024: cortado pela ONS na comparação (GWh)",
+   "publicado": 2592.4,
+   "refeito": 2592.3759,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2024: cortado pela minha curva (GWh)",
+   "publicado": 2879.3,
+   "refeito": 2879.2507,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2025: erro da minha curva",
+   "publicado": 0.1068,
+   "refeito": 0.1068,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2025: erro da ONS",
+   "publicado": 0.1354,
+   "refeito": 0.1354,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2025: cortado pela ONS na comparação (GWh)",
+   "publicado": 10073.0,
+   "refeito": 10073.0218,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2025: cortado pela minha curva (GWh)",
+   "publicado": 10266.6,
+   "refeito": 10266.6297,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2026: erro da minha curva",
+   "publicado": 0.1317,
+   "refeito": 0.1317,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2026: erro da ONS",
+   "publicado": 0.1434,
+   "refeito": 0.1434,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "eolica 2026: cortado pela ONS na comparação (GWh)",
+   "publicado": 12536.6,
+   "refeito": 12536.624,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "eolica 2026: cortado pela minha curva (GWh)",
+   "publicado": 11532.2,
+   "refeito": 11532.1673,
+   "folga": 0.2,
+   "ok": true
+  }
+ ]
+}

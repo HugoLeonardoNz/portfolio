@@ -18,7 +18,7 @@ from pathlib import Path
 
 DADOS = Path(__file__).resolve().parents[1] / "public" / "dados"
 DONO = "HugoLeonardoNz"
-LOG = {"observabilidade/run_log.json": "saude.json"}
+LOG = {"observabilidade/run_log.json": "saude.json", "observabilidade/auditoria.json": "auditoria.json"}
 PAINEIS = {
     "energia": ("energia-cortada", {"saida/energia.json": "energia.json", "saida/serie.bin": "serie.bin", **LOG}),
     "recompra": ("recompra-ecommerce", {"saida/recompra.json": "recompra.json", **LOG}),

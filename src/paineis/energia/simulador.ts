@@ -1,7 +1,9 @@
 /**
  * Uma bateria do tamanho do país contra a energia cortada, meia hora por meia hora.
  *
- * Regra: havendo corte, carrega; sem corte nenhum, devolve. Potência limita os dois
+ * Regra: havendo corte, carrega; sem corte nenhum no país, devolve. `trava` traz os cortes
+ * que a bateria não aproveita: ela não carrega com eles, mas também não despeja energia
+ * numa rede que já está mandando usina parar. Potência limita os dois
  * sentidos, a capacidade é potência × duração, e a perda de ida e volta sai na descarga.
  * É um TETO: supõe que a bateria está no lugar certo e que a rede leva a energia até ela.
  */
@@ -14,7 +16,7 @@ export interface Resultado {
 }
 
 /** `corte` em MW médios por meia hora; saídas de energia em MWh. */
-export function simular(corte: ArrayLike<number>, gw: number, horas: number, comSerie = false): Resultado {
+export function simular(corte: ArrayLike<number>, gw: number, horas: number, comSerie = false, trava?: ArrayLike<number>): Resultado {
   const porPasso = gw * 1000 * 0.5, capacidade = gw * 1000 * horas;
   const serie = comSerie ? new Float32Array(corte.length) : undefined;
   let carga = 0, cortado = 0, guardado = 0, entregue = 0;
@@ -24,7 +26,7 @@ export function simular(corte: ArrayLike<number>, gw: number, horas: number, com
       const k = Math.min(e, porPasso, capacidade - carga);
       carga += k; guardado += k; cortado += e;
       if (serie) serie[i] = k * 2;
-    } else {
+    } else if (!trava?.[i]) {
       const d = Math.min(porPasso, carga);
       carga -= d; entregue += d * EFICIENCIA;
     }

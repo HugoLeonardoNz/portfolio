@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { COR } from "../cores";
 import { Calor, Colunas, Figura, LinhaDica, Linhas, Opcoes, type Serie } from "../graficos";
-import { Moldura, Secao } from "../Moldura";
+import { Auditado, Decisoes, Moldura, Secao } from "../Moldura";
 import { json, linhas, mesCurto, num, pct, useDados } from "../util";
 
 const REPO = "https://github.com/HugoLeonardoNz/recompra-ecommerce";
@@ -19,12 +19,12 @@ interface Previsao {
 }
 interface Dados {
   mes: Mes[]; coorte: Coorte[]; quarentena: Quarentena[]; devolucao: Devolucao[]; previsao: Previsao;
-  meta: { corte: string; fim: string; devolucoes_casadas: number }; saude: { duracao_s: number; testes_ok: number; linhas_bronze: number }[];
+  meta: { corte: string; fim: string; devolucoes_casadas: number; notas_canceladas: number; valor_notas_canceladas: number }; auditado: Auditado; saude: { duracao_s: number; testes_ok: number; linhas_bronze: number }[];
 }
 
 async function buscar(): Promise<Dados> {
-  const [b, saude] = await Promise.all([json<Record<string, never>>("/dados/recompra/recompra.json"), json<Dados["saude"]>("/dados/recompra/saude.json")]);
-  return { mes: linhas<Mes>(b.mes), coorte: linhas<Coorte>(b.coorte), quarentena: linhas<Quarentena>(b.quarentena), devolucao: linhas<Devolucao>(b.devolucao), previsao: b.previsao, meta: b.meta, saude };
+  const [b, saude, auditado] = await Promise.all([json<Record<string, never>>("/dados/recompra/recompra.json"), json<Dados["saude"]>("/dados/recompra/saude.json"), json<Auditado>("/dados/recompra/auditoria.json")]);
+  return { mes: linhas<Mes>(b.mes), coorte: linhas<Coorte>(b.coorte), quarentena: linhas<Quarentena>(b.quarentena), devolucao: linhas<Devolucao>(b.devolucao), previsao: b.previsao, meta: b.meta, saude, auditado };
 }
 
 const mil = (v: number, c = 0) => `£ ${num(v / 1000, c)} mil`;
@@ -63,6 +63,7 @@ function Painel({ d }: { d: Dados }) {
         <Acerto p={d.previsao} />
         <Coortes c={d.coorte} />
         <Limpeza d={d} />
+        <Agir p={d.previsao} />
         <ComoFoiFeito d={d} />
       </main>
     </>
@@ -212,6 +213,7 @@ function Limpeza({ d }: { d: Dados }) {
           <p><b>{num(rep.linhas)} linhas em dobro.</b> A planilha tem duas abas, e as duas trazem os primeiros dias de dezembro de 2010. Empilhar sem olhar soma {mil(rep.vendido)} de venda que não existiu.</p>
           <p><b>{mil(falsas.reduce((s, x) => s + x.devolvido, 0))} em {falsas.length} pedidos cancelados em minutos.</b> Um deles tinha {num(falsas[0]?.quantidade ?? 0)} unidades do mesmo item e durou {falsas[0]?.minutos} minutos. Sem ligar a devolução à venda, ele seria a maior venda de toda a base.</p>
           <p><b>{pct(d.meta.devolucoes_casadas)} das unidades devolvidas voltaram para a venda de origem.</b> A base não traz essa ligação. Ela foi refeita por cliente, produto e ordem de chegada; quase todo o resto não tem venda anterior na base, que começa em dezembro de 2009.</p>
+          <p><b>{num(d.meta.notas_canceladas)} notas canceladas sem dizer o produto.</b> Saíram com um código genérico, “Manual”. Foram achadas pelo valor, igual ao centavo ao de uma nota do mesmo cliente: mais {mil(d.meta.valor_notas_canceladas)} que não eram venda.</p>
           <p><b>{pct(sem.vendido / (sem.vendido + com.vendido))} da venda não tem cliente identificado.</b> Fica fora de tudo nesta página, porque não dá para saber se voltou.</p>
         </div>
         <Figura titulo={`${pct(1 - dosNovos / total)} da receita vem de quem já era cliente`} legenda={S}
@@ -225,6 +227,19 @@ function Limpeza({ d }: { d: Dados }) {
   );
 }
 
+function Agir({ p }: { p: Previsao }) {
+  const c = p.captura, i = c.n.findIndex((n) => n >= 500), r = p.resumo;
+  const limite = (compras: number) => { for (let s = 0; s < 200; s++) if (probAtivo(p.parametros, compras - 1, 52, 52 + s) < 0.5) return s; return null; };
+  const fiel = limite(24), medio = limite(6);
+  return (
+    <Decisoes itens={[
+      { faca: "Montar a lista de ligação por gasto, sem modelo", porque: <>Os 500 clientes que mais gastaram trazem <b>{pct(c.gasto[i], 1)}</b> da receita dos seis meses seguintes; com o modelo, <b>{pct(c.modelo[i], 1)}</b>. São <b>{mil((c.modelo[i] - c.gasto[i]) * r.receita_real)}</b> a mais em seis meses, e um modelo para manter. O que não vale é ordenar por quem comprou por último: <b>{pct(c.recencia[i], 1)}</b>.</> },
+      { faca: "Trocar o prazo único de inatividade por um de cada cliente", porque: <>Quem comprava 24 vezes por ano pede contato antes de <b>{fiel} semanas</b> de silêncio{medio ? <>; quem comprava 6 vezes, antes de <b>{medio}</b></> : null}. Depois disso, a chance de já ter saído passa da metade.</> },
+      { faca: "Planejar o semestre pelo modelo e somar o Natal à parte", porque: <>O total de compras saiu com erro de <b>{pct(Math.abs(r.compras_previstas / r.compras_reais - 1), 1)}</b>, bom para estoque e equipe. A receita ficou <b>{pct(1 - r.receita_prevista / r.receita_real)}</b> abaixo, então ela precisa de um ajuste de temporada por cima.</> },
+    ]} />
+  );
+}
+
 function ComoFoiFeito({ d }: { d: Dados }) {
   const u = d.saude[d.saude.length - 1];
   return (
@@ -235,6 +250,7 @@ function ComoFoiFeito({ d }: { d: Dados }) {
         <li><h3>Prever</h3><p>No dia do corte, o modelo só vê o que existia naquele dia. Devolução feita depois não vaza para o histórico.</p></li>
         <li><h3>Conferir</h3><p>{num(u.testes_ok)} testes de dado e 7 do modelo, um deles com 12 mil clientes simulados de comportamento conhecido.</p></li>
       </ol>
+      <Auditado a={d.auditado} repo={REPO} />
       <p className="ressalva">Fonte: Online Retail II, UCI Machine Learning Repository (Chen, 2012). Vendas reais de dez/2009 a dez/2011; é uma base histórica, sem atualização. Muitos clientes são revendedores, então o ritmo de compra é maior que o de um consumidor comum. {num(u.linhas_bronze)} linhas processadas em {num(u.duracao_s)} segundos.</p>
     </Secao>
   );

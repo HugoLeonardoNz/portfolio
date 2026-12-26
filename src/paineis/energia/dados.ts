@@ -1,3 +1,4 @@
+import type { Auditado } from "../Moldura";
 import { json, linhas } from "../util";
 
 export type Fonte = "eolica" | "solar";
@@ -16,22 +17,23 @@ export interface Execucao {
 /** Energia em GWh; série do simulador em MW médios por meia hora. */
 export interface Dados {
   mensal: Mensal[]; hora: Hora[]; dia: Dia[]; conjunto: Conjunto[]; auditoria: Auditoria[]; meta: Meta;
-  energetico: Uint16Array; rede: Uint16Array; saude: Execucao[];
+  energetico: Uint16Array; rede: Uint16Array; saude: Execucao[]; auditado: Auditado;
 }
 
 const PASTA = "/dados/energia";
 
 export async function buscar(): Promise<Dados> {
-  const [bruto, bin, saude] = await Promise.all([
+  const [bruto, bin, saude, auditado] = await Promise.all([
     json<Record<string, never>>(`${PASTA}/energia.json`),
     fetch(`${PASTA}/serie.bin`).then((r) => { if (!r.ok) throw new Error("série"); return r.arrayBuffer(); }),
     json<Execucao[]>(`${PASTA}/saude.json`),
+    json<Auditado>(`${PASTA}/auditoria.json`),
   ]);
   const meta = bruto.meta as Meta, n = meta.serie_n;
   if (bin.byteLength !== n * 4) throw new Error("a série do simulador não tem o tamanho anunciado");
   return {
     mensal: linhas<Mensal>(bruto.mensal), hora: linhas<Hora>(bruto.hora), dia: linhas<Dia>(bruto.dia),
     conjunto: linhas<Conjunto>(bruto.conjunto), auditoria: linhas<Auditoria>(bruto.auditoria), meta,
-    energetico: new Uint16Array(bin, 0, n), rede: new Uint16Array(bin, n * 2, n), saude,
+    energetico: new Uint16Array(bin, 0, n), rede: new Uint16Array(bin, n * 2, n), saude, auditado,
   };
 }

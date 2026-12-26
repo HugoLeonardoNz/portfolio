@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     id: 2, title: "Quem volta a comprar",
     tipo: "Modelo de recompra · painel",
     dado: "E-commerce · observado",
-    description: "Um milhão de linhas de venda de uma loja online. O modelo previu 7.587 compras para seis meses que nunca viu, e aconteceram 7.737. O painel também mostra onde uma lista simples quase empata com ele.",
+    description: "Um milhão de linhas de venda de uma loja online. O modelo previu 7.584 compras para seis meses que nunca viu, e aconteceram 7.736. O painel também mostra onde uma lista simples quase empata com ele.",
     tags: ["Python", "BG/NBD", "dbt", "React"],
     githubUrl: "https://github.com/HugoLeonardoNz/recompra-ecommerce",
     painel: "/recompra/",

@@ -1,0 +1,154 @@
+{
+ "feita_em": "2026-12-26",
+ "conferencias": 21,
+ "bateram": 21,
+ "itens": [
+  {
+   "item": "linhas: aba repetida",
+   "publicado": 22523,
+   "refeito": 22523.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "linhas: não é produto",
+   "publicado": 5835,
+   "refeito": 5835.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "linhas: sem preço",
+   "publicado": 5971,
+   "refeito": 5971.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "linhas: sem cliente",
+   "publicado": 227214,
+   "refeito": 227214.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "linhas: cliente conhecido",
+   "publicado": 805828,
+   "refeito": 805828.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "linhas: soma de tudo",
+   "publicado": 1067371,
+   "refeito": 1067371.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "unidades devolvidas casadas",
+   "publicado": 0.9695,
+   "refeito": 0.9695,
+   "folga": 0.0001,
+   "ok": true
+  },
+  {
+   "item": "notas inteiras canceladas",
+   "publicado": 18,
+   "refeito": 18.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "meses: maior diferença na receita (£)",
+   "publicado": 0,
+   "refeito": 0.48,
+   "folga": 1,
+   "ok": true
+  },
+  {
+   "item": "meses: maior diferença em clientes novos (£)",
+   "publicado": 0,
+   "refeito": 0.5,
+   "folga": 1,
+   "ok": true
+  },
+  {
+   "item": "safras: células com clientes diferentes",
+   "publicado": 0,
+   "refeito": 0.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "safras: maior diferença na receita (£)",
+   "publicado": 0,
+   "refeito": 0.5,
+   "folga": 1,
+   "ok": true
+  },
+  {
+   "item": "previsão: clientes na base",
+   "publicado": 4935,
+   "refeito": 4935.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "previsão: clientes que voltaram",
+   "publicado": 2568,
+   "refeito": 2568.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "previsão: compras que aconteceram",
+   "publicado": 7736,
+   "refeito": 7736.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "previsão: receita que aconteceu (£)",
+   "publicado": 4288933,
+   "refeito": 4288932.67,
+   "folga": 1,
+   "ok": true
+  },
+  {
+   "item": "previsão: compras previstas, por simulação",
+   "publicado": 7584,
+   "refeito": 7588.0133,
+   "folga": 151.68,
+   "ok": true
+  },
+  {
+   "item": "comparação: erro de supor o mesmo ritmo",
+   "publicado": 1.676,
+   "refeito": 1.6763,
+   "folga": 0.001,
+   "ok": true
+  },
+  {
+   "item": "lista de 500 por gasto",
+   "publicado": 0.6273,
+   "refeito": 0.6273,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "lista de 500 por recencia",
+   "publicado": 0.4241,
+   "refeito": 0.4241,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "lista de 500 por perfeita",
+   "publicado": 0.7112,
+   "refeito": 0.7112,
+   "folga": 0.0002,
+   "ok": true
+  }
+ ]
+}
