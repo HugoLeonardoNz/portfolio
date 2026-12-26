@@ -2,8 +2,9 @@ name: Os apps ao vivo continuam de pé?
 
 # POR QUE ESTE WORKFLOW EXISTE
 # ----------------------------
-# Dos nove cartões do site, só dois têm link "Ver ao vivo": os apps Streamlit.
-# Em 2026-09-02 os DOIS estavam dormindo — o Streamlit Community Cloud hiberna
+# O cartão com link "Ver ao vivo" é o app Streamlit do churn; os painéis moram
+# neste site e não dormem. Quando eram dois apps:
+# em 2026-09-02 os DOIS estavam dormindo — o Streamlit Community Cloud hiberna
 # app depois de ~7 dias sem visita, e quem clicasse via uma tela cinza pedindo
 # para acordar o app.
 #
@@ -14,7 +15,7 @@ name: Os apps ao vivo continuam de pé?
 #
 # Este workflow faz tres coisas:
 #
-#   1. VISITA os dois apps a cada seis horas, para a hibernacao nao comecar;
+#   1. VISITA cada app a cada seis horas, para a hibernacao nao comecar;
 #   2. ACORDA o app se ele ja estiver dormindo: o script clica em "Yes, get
 #      this app back up!" e espera subir;
 #   3. CONFERE a TELA, num Chromium de verdade. A checagem por `curl` em

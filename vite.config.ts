@@ -45,4 +45,7 @@ export default defineConfig({
   // dia o CNAME for removido e o site voltar para
   // hugonazario.com/, isto tem que voltar para '/portfolio/'.
   base: '/',
+  // Cada painel é uma página própria (/energia/): endereço que se manda num link,
+  // e quem abre a home não baixa o código dos painéis.
+  build: { rollupOptions: { input: { home: 'index.html', energia: 'energia/index.html', recompra: 'recompra/index.html', bandaLarga: 'banda-larga/index.html' } } },
 })

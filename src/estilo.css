@@ -191,7 +191,7 @@ p { text-wrap: pretty; }
   line-height: 0.9;
   letter-spacing: -0.03em;
 }
-.mascara { display: block; overflow: hidden; padding-top: 0.12em; margin-top: -0.12em; padding-bottom: 0.04em; }
+.mascara { display: block; overflow: hidden; padding-top: 0.12em; margin-top: -0.12em; padding-bottom: 0.16em; margin-bottom: -0.12em; }
 .mascara > span { display: block; }
 .hero-cargo {
   margin-top: 1.9rem;
@@ -255,12 +255,12 @@ p { text-wrap: pretty; }
 }
 .proj::before { content: ""; position: absolute; left: 0; top: 0; width: 2.25rem; height: 1px; background: var(--acento); }
 .proj-prova { order: -1; margin-bottom: 1.5rem; }
-.proj-prova .proj-destaque { min-height: 14rem; }
+/* A margem repõe a altura da faixa de pontos das telas, para as fileiras baterem. */
+.proj-prova .proj-destaque { box-sizing: border-box; min-height: 14rem; margin-bottom: calc(0.6rem + 7px); padding-block: clamp(1.5rem, 2.4vw, 2.25rem); }
 .proj-dado { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.74rem; color: var(--ink2); }
 .proj-dado i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .dado-sintetico i { box-shadow: inset 0 0 0 1.5px var(--ink3); }
 .dado-observado i { background: var(--ink); }
-.dado-producao i { background: var(--acento); box-shadow: 0 0 0 3px rgba(47, 107, 216, 0.25); }
 .proj-titulo {
   margin-top: 1.1rem;
   font-variation-settings: "wdth" 84; font-weight: 650;
@@ -270,7 +270,6 @@ p { text-wrap: pretty; }
 .proj-desc { margin-top: 0.9rem; max-width: 62ch; color: var(--ink2); line-height: 1.7; }
 .proj-tags { margin-top: 1.1rem; font-size: 0.72rem; color: var(--ink3); white-space: pre-wrap; }
 .proj-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
-.proj-privado { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; color: var(--ink3); }
 .proj-prova { min-width: 0; }
 .proj-prova img { transition: transform 0.6s var(--sai); }
 .hl-foto-gatilho:hover img { transform: scale(1.012); }
@@ -726,3 +725,10 @@ html, body { overflow-x: clip; }
 }
 .hl-motion .rodape.is-in .rodape-meta { transition-delay: 0.12s; }
 .hl-motion .rodape.is-in .rodape-topo { transition-delay: 0.24s; }
+
+/* O primeiro projeto abre em largura inteira: a tela à esquerda, o texto à direita. */
+@media (min-width: 64rem) {
+  .proj:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .proj:first-child .proj-prova { margin-bottom: 0; }
+  .proj:first-child .proj-titulo { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+}

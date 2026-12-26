@@ -25,13 +25,13 @@ export function Hero() {
 
           <p className="hero-cargo hl-sobe" style={atraso(300)}>
             <span className="item">Analista de Dados Pleno</span> <span className="sep" aria-hidden>·</span>{" "}
-            <span className="item">Speed Fibra</span> <span className="sep" aria-hidden>·</span>{" "}
+            <span className="item">Queima Diária</span> <span className="sep" aria-hidden>·</span>{" "}
             <span className="item">Belo Horizonte, MG</span>
           </p>
 
           <p className="hero-lede hl-sobe" style={atraso(380)}>
-            Desde 2023 respondo pela inteligência de dados de um provedor de fibra em
-            operação, para seis setores. Do SQL bruto ao painel na tela da diretoria.
+            Analista de dados com o pé na engenharia. Faço o caminho inteiro: da fonte
+            bruta ao modelo testado, e só então ao painel.
           </p>
 
           <div className="hero-acoes hl-sobe" style={atraso(470)}>

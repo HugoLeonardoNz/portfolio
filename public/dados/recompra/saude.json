@@ -1,0 +1,30 @@
+[
+ {
+  "run_id": "09741eb09575",
+  "inicio": "2026-12-26T01:03:25+00:00",
+  "gatilho": "local",
+  "etapas_s": {
+   "ingestao": 0.1,
+   "dbt": 8.4,
+   "publicacao": 0.7
+  },
+  "linhas_bronze": 1067371,
+  "modelos_ok": 8,
+  "testes_ok": 12,
+  "testes_alerta": 0,
+  "testes_falha": 0,
+  "erros": 0,
+  "problemas": [],
+  "clientes": 4935,
+  "voltaram": 2568,
+  "semanas": 26.1,
+  "compras_previstas": 7587,
+  "compras_reais": 7737,
+  "receita_prevista": 3604326,
+  "receita_real": 4290403,
+  "erro_medio_modelo": 1.043,
+  "erro_medio_ritmo": 1.677,
+  "status": "sucesso",
+  "duracao_s": 9.2
+ }
+]

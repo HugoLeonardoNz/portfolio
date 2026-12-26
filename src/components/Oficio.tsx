@@ -7,10 +7,10 @@ import { SERVICOS } from "../data/content";
  * quieta depois dos projetos: lista em duas colunas, sem moldura nem ícone.
  */
 const STACK = [
-  { titulo: "Linguagens",          itens: ["SQL (avançado)", "Python", "DAX", "M (Power Query)"] },
-  { titulo: "BI e visualização",   itens: ["Power BI", "Streamlit", "Plotly", "Looker Studio"] },
-  { titulo: "Engenharia de dados", itens: ["ETL / ELT", "API REST", "ERP Elleven", "PostgreSQL"] },
-  { titulo: "Analytics e ML",      itens: ["Churn e retenção", "Cohort analysis", "Séries temporais", "RandomForest / SHAP"] },
+  { titulo: "Linguagens",          itens: ["SQL (avançado)", "Python", "Jinja (dbt)", "Bash"] },
+  { titulo: "Engenharia de dados", itens: ["dbt", "DuckDB", "PostgreSQL", "Parquet", "GitHub Actions", "API REST"] },
+  { titulo: "Painéis e observabilidade", itens: ["React", "Streamlit", "Plotly", "Grafana"] },
+  { titulo: "Analytics e ML",      itens: ["Churn e retenção", "Cohort analysis", "Teste A/B", "scikit-learn / SHAP"] },
 ];
 
 export function Oficio() {

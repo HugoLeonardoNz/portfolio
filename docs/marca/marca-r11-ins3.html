@@ -1,0 +1,124 @@
+<title>Logo Hn em blocos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Rodada 11 (30/11/2026): logos em blocos na linha da ins3, tom menta.
+   Layout: tons no topo (trocam todas as logos), depois uma ficha por forma
+   com a logo grande, o favicon de 32 px, a foto redonda e a assinatura. */
+:root {
+  color-scheme: dark;
+  --bg: #0a1511; --paper: #0f1f18; --ink: #efe9da; --ink2: #b9b4a5; --ink3: #8f9a8d;
+  --rule: rgba(239,233,218,.11);
+  --c1: #6fd3a0; --c2: #6fd3a0;
+  --display: "Archivo", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--display); }
+.caixa { max-width: 1200px; margin-inline: auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.rot { font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c1); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-stretch: 80%; font-weight: 700; line-height: 1.05; margin: .6rem 0 0; text-wrap: balance; }
+.apoio { color: var(--ink2); max-width: 62ch; margin-top: .8rem; }
+.tons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.tons button { display: flex; align-items: center; gap: .55rem; padding: .6rem .9rem; border-radius: 999px;
+  border: 1px solid var(--rule); background: transparent; color: var(--ink2); font: 600 .84rem var(--display); cursor: pointer; }
+.tons button[aria-pressed="true"] { background: rgba(255,255,255,.08); color: var(--ink); border-color: rgba(255,255,255,.3); }
+.tons button:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+.tons i { width: 16px; height: 16px; border-radius: 50%; }
+.tons code { font: .74rem var(--mono); color: var(--ink3); }
+.grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.ficha { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); border-radius: 6px; padding: 1.25rem; display: grid; gap: 1rem; min-width: 0; }
+.palco { display: grid; place-items: center; aspect-ratio: 16 / 10; max-width: 100%; background: var(--bg); border-radius: 4px; }
+.palco svg { width: 52%; height: auto; }
+.usos { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.fav { width: 32px; height: 32px; border-radius: 7px; background: var(--bg); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--rule); }
+.fav svg { width: 26px; height: 26px; }
+.av { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--rule); }
+.av svg { width: 40px; height: 40px; }
+.assina { display: flex; align-items: center; gap: .7rem; }
+.assina svg { width: 34px; height: 34px; }
+.assina b { font: 700 .82rem var(--display); letter-spacing: .3em; font-stretch: 115%; }
+.meta { display: flex; gap: .8rem; align-items: baseline; }
+.meta .num { font: 500 .8rem var(--mono); color: var(--c1); }
+.meta h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.meta p { margin: .2rem 0 0; color: var(--ink2); font-size: .9rem; }
+.ref { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; color: var(--ink3); font-size: .85rem; }
+.ref svg { width: 48px; }
+.c1 { fill: var(--c1); } .c2 { fill: var(--c2); } .bgc { fill: var(--bg); }
+.corte polygon, .corte rect { stroke: var(--paper); stroke-width: 6; stroke-linejoin: miter; }
+.palco .corte polygon, .palco .corte rect, .fav .corte *, .av .corte * { stroke: var(--bg); }
+@media (max-width: 760px) { .grade { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<!-- As 4 formas, desenhadas uma vez e reusadas em todos os tamanhos. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- F1: fiel à ins3. Duas peças espelhadas com cortes diagonais e o H no vão do meio. -->
+    <g id="f1">
+      <polygon class="c1" points="44,40 66,54 66,134 98,160 44,160"/>
+      <polygon class="c1" points="156,160 134,146 134,66 102,40 156,40"/>
+      <rect class="c2" x="76" y="72" width="12" height="56"/>
+      <rect class="c2" x="112" y="72" width="12" height="56"/>
+      <rect class="c2" x="86" y="94" width="28" height="12"/>
+    </g>
+    <!-- F2: H e N ligados pela haste do meio, cortes em diagonal nas pontas. -->
+    <g id="f2">
+      <polygon class="c1" points="30,62 52,50 52,150 30,150"/>
+      <rect class="c2" x="50" y="91" width="32" height="18"/>
+      <polygon class="c1" points="80,50 102,50 102,150 80,150"/>
+      <polygon class="c1" points="100,50 122,50 170,128 170,150 150,150 100,72"/>
+      <polygon class="c1" points="148,50 170,50 170,142 160,150 148,150"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="caixa">
+  <p class="rot">Rodada 11b · F1 com H e N · tom menta</p>
+  <h1>Logo Hn em blocos</h1>
+  <p class="apoio">A F1 refeita para mostrar o H e o N, com a F1 original no fim para comparar. Linha da ins3, todas em vetor. Os botões abaixo trocam o tom de todas as logos ao mesmo tempo, sempre em volta do menta. Cada ficha mostra a logo grande, o ícone da aba (32 px), a foto redonda e a assinatura com o nome.</p>
+
+  <div class="tons" role="group" aria-label="Tom da logo">
+    <button type="button" data-c1="#6fd3a0" data-c2="#6fd3a0" aria-pressed="true"><i style="background:#6fd3a0"></i>Menta <code>#6FD3A0</code></button>
+    <button type="button" data-c1="#5ed6c1" data-c2="#5ed6c1" aria-pressed="false"><i style="background:#5ed6c1"></i>Menta fria <code>#5ED6C1</code></button>
+    <button type="button" data-c1="#a6eac6" data-c2="#a6eac6" aria-pressed="false"><i style="background:#a6eac6"></i>Menta clara <code>#A6EAC6</code></button>
+    <button type="button" data-c1="#3cc58e" data-c2="#3cc58e" aria-pressed="false"><i style="background:#3cc58e"></i>Jade <code>#3CC58E</code></button>
+    <button type="button" data-c1="#8fe0b0" data-c2="#8fe0b0" aria-pressed="false"><i style="background:#8fe0b0"></i>Menta suave <code>#8FE0B0</code></button>
+    <button type="button" data-c1="#6fd3a0" data-c2="#d4ad55" aria-pressed="false"><i style="background:conic-gradient(#6fd3a0 0 60%,#d4ad55 0)"></i>Menta + H dourado</button>
+  </div>
+
+  <div class="grade" id="grade"></div>
+
+  <div class="ref">
+    <span>Referência: ins3 (docs/marca/inspiracoes). As formas aqui são desenhos novos com H + N, não cópia.</span>
+  </div>
+</div>
+
+<script>
+const N1 = '<polygon class="c1" points="30,40 50,52 50,160 30,160"/><rect class="c2" x="55" y="90" width="22" height="20"/><polygon class="c1" points="82,52 102,40 102,160 82,160"/><polygon class="c1" points="106,40 126,40 146,160 126,160"/><polygon class="c1" points="150,40 170,40 170,148 150,160"/>';
+const FORMAS = [
+  { id: "N1", nome: "F1 com N: lado a lado", nota: "Os cortes da F1, agora com H e N juntos: a haste do meio fecha o H e abre o N. Frestas entre as peças, como na ins3.",
+    svg: N1 },
+  { id: "N2", nome: "F1 com N: N por fora, H por dentro", nota: "As peças de fora viram um N grande (com a diagonal) e o H fica no meio, recortado por cima. As duas letras na mesma área.",
+    svg: '<polygon class="c1" points="40,40 62,54 62,160 40,160"/><polygon class="c1" points="138,40 160,40 160,160 138,146"/><polygon class="c1" points="40,40 62,40 160,146 160,160 138,160 40,54"/><g style="stroke:var(--bg);stroke-width:7;paint-order:stroke"><rect class="c2" x="76" y="68" width="14" height="64"/><rect class="c2" x="110" y="68" width="14" height="64"/><rect class="c2" x="88" y="93" width="24" height="14"/></g><rect class="c2" x="76" y="68" width="14" height="64"/><rect class="c2" x="110" y="68" width="14" height="64"/><rect class="c2" x="88" y="93" width="24" height="14"/>' },
+  { id: "N3", nome: "F1 com N: inclinado", nota: "A N1 inclinada para frente. Mesmas peças, mais movimento.",
+    svg: '<g transform="translate(100 100) skewX(-12) translate(-100 -100)">' + N1 + '</g>' },
+  { id: "F1", nome: "Fiel à ins3 (a de antes)", nota: "Fica aqui para comparar: as peças de fora não leem como N, só o H aparece.",
+    svg: '<use href="#f1"/>' },
+];
+const VB = 'viewBox="20 30 160 140"';
+const mk = (s, cls = "") => `<svg ${VB} class="${cls}" role="img" aria-label="Logo Hugo Nazário">${s}</svg>`;
+document.getElementById("grade").innerHTML = FORMAS.map(f => `
+  <article class="ficha">
+    <div class="palco">${mk(f.svg)}</div>
+    <div class="usos">
+      <span class="fav">${mk(f.svg)}</span>
+      <span class="av">${mk(f.svg)}</span>
+      <span class="assina">${mk(f.svg)}<b>HUGO NAZÁRIO</b></span>
+    </div>
+    <div class="meta"><span class="num">${f.id}</span><div><h2>${f.nome}</h2><p>${f.nota}</p></div></div>
+  </article>`).join("");
+document.querySelectorAll(".tons button").forEach(b => b.addEventListener("click", () => {
+  document.documentElement.style.setProperty("--c1", b.dataset.c1);
+  document.documentElement.style.setProperty("--c2", b.dataset.c2);
+  document.querySelectorAll(".tons button").forEach(x => x.setAttribute("aria-pressed", x === b));
+}));
+</script>

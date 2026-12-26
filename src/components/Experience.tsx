@@ -24,10 +24,12 @@ export function Experience() {
               <div className="exp-corpo hl-revela">
                 <h3 className="exp-titulo">{e.title}</h3>
                 <p className="exp-empresa">{e.company}</p>
-                <ul className="exp-itens">
-                  {e.bullets.map((b) => <li key={b}>{b}</li>)}
-                </ul>
-                <p className="mono exp-stack">{e.stack.join("  ·  ")}</p>
+                {e.bullets.length > 0 && (
+                  <ul className="exp-itens">
+                    {e.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                )}
+                {e.stack.length > 0 && <p className="mono exp-stack">{e.stack.join("  ·  ")}</p>}
               </div>
             </li>
           ))}

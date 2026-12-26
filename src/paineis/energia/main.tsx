@@ -1,0 +1,8 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "../../index.css";
+import "../../estilo.css";
+import "../painel.css";
+import { Energia } from "./Energia";
+
+createRoot(document.getElementById("root")!).render(<StrictMode><Energia /></StrictMode>);

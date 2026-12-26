@@ -1,30 +1,23 @@
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, type Project } from "../data/projects";
 import { SectionHead } from "./ui/SectionHead";
 import { Telas } from "./ui/Telas";
-import { ArquiteturaHug } from "./ui/ArquiteturaHug";
 import { GitHubMark } from "./ui/Marcas";
 
 /**
  * Projetos. A passagem densa do site e a razão de o visitante estar aqui.
  *
- * Uma linha por projeto, texto à esquerda e a prova à direita: as telas reais
- * (geradas por script), o diagrama do HUG ou, sem telas, o número-manchete.
- * A procedência do dado anda colada ao título (PRODUCT.md, princípio 2): o
- * marcador é vazado para dado sintético, cheio em tinta para dado observado e
- * cheio em rubi para produção.
- *
- * A ordem é editorial e vem de `data/projects.ts`.
+ * O primeiro ocupa a largura inteira; os outros vão em duas colunas. A prova
+ * (telas do painel ou manchete) vem antes do texto, e a procedência do dado
+ * anda colada ao título: marcador vazado para dado sintético, cheio para
+ * observado. A ordem é editorial e vem de `data/projects.ts`.
  */
 function procedencia(dado: string) {
-  if (dado.startsWith("Produção")) return "producao";
-  if (dado.startsWith("Sintético")) return "sintetico";
-  return "observado";
+  return dado.startsWith("Sintético") ? "sintetico" : "observado";
 }
 
 function Prova({ p }: { p: Project }) {
   if (p.telas) return <Telas slug={p.telas.slug} total={p.telas.total} alt={p.title} />;
-  if (p.isPrivate) return <ArquiteturaHug />;
   if (p.destaque) {
     return (
       <div className="proj-destaque">
@@ -43,7 +36,7 @@ export function Projects() {
         <SectionHead
          
           titulo="Projetos"
-          nota="Oito públicos e uma plataforma interna. Cada número daqui está no repositório de origem, com a procedência do dado declarada."
+          nota="Cada um responde a uma pergunta, com o código aberto e a origem do dado declarada."
         />
 
         <ol className="proj-lista">
@@ -60,19 +53,15 @@ export function Projects() {
                 <p className="proj-desc">{p.description}</p>
                 <p className="proj-tags mono">{p.tags.join("  ·  ")}</p>
                 <div className="proj-links">
-                  {p.githubUrl && (
-                    <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link-sub">
-                      <GitHubMark size={15} /> Repositório <ArrowUpRight size={14} aria-hidden />
-                    </a>
-                  )}
+                  {p.painel && <a href={p.painel} className="botao">Abrir painel <ArrowRight size={16} aria-hidden /></a>}
                   {p.liveUrl && (
                     <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="link-sub">
                       Ver ao vivo <ArrowUpRight size={14} aria-hidden />
                     </a>
                   )}
-                  {p.isPrivate && (
-                    <span className="proj-privado mono"><Lock size={13} aria-hidden /> Repositório privado</span>
-                  )}
+                  <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link-sub">
+                    <GitHubMark size={15} /> Repositório <ArrowUpRight size={14} aria-hidden />
+                  </a>
                 </div>
               </div>
               <div className="proj-prova">

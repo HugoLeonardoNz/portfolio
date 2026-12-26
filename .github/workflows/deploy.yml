@@ -5,9 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Segunda, 09:00 BRT. So a conferencia de alinhamento importa aqui; o
-    # deploy roda junto e e' idempotente.
-    - cron: "0 12 * * 1"
+    # Terca, 09:00 BRT: os pipelines rodam na segunda, e o agendador do GitHub
+    # ja atrasou nove horas. O deploy semanal leva os dados novos ao ar.
+    - cron: "0 12 * * 2"
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # O site anuncia sete repositorios. Se um deles ficar vermelho, sumir ou
+  # O site anuncia os repositorios de projects.ts. Se um deles ficar vermelho, sumir ou
   # perder o caminho de volta, o cartao continua vendendo uma peca que nao
   # esta em pe — e foi exatamente o que aconteceu por meses. Roda em todo push
   # e uma vez por semana, porque a divergencia nasce PARADA: nao e' um commit
@@ -71,6 +71,11 @@ jobs:
         with:
           node-version: 20
           cache: npm
+
+      - name: Dados mais novos de cada painel
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/buscar_dados.py
 
       - run: npm ci
       - run: npm run build

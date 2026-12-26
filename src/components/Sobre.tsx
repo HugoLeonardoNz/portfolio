@@ -6,11 +6,10 @@ import { ABOUT_TEXT_STRINGS } from "../data/content";
  * triagem (desde quando, onde, escopo, formação) com valores já publicados.
  */
 const FICHA = [
-  { rotulo: "Desde",    valor: "Fev 2023" },
-  { rotulo: "Onde",     valor: "Speed Fibra · Belo Horizonte, MG" },
-  { rotulo: "Cargo",    valor: "Analista de Dados Pleno" },
-  { rotulo: "Escopo",   valor: "Toda a inteligência de dados da operação" },
-  { rotulo: "Setores",  valor: "Comercial, Financeiro, NOC, Suporte, Projetos e Diretoria" },
+  { rotulo: "Hoje",     valor: "Analista de Dados Pleno · Queima Diária" },
+  { rotulo: "Desde",    valor: "Dados desde fev 2023" },
+  { rotulo: "Antes",    valor: "Speed Fibra, 2023–2026 · toda a inteligência de dados da operação" },
+  { rotulo: "Foco",     valor: "Pipelines, modelagem, qualidade de dado e o painel na ponta" },
   { rotulo: "Formação", valor: "Sistemas de Informação · UNA, conclusão em 2028" },
 ];
 

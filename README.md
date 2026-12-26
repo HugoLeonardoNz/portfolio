@@ -1,18 +1,20 @@
 # Hugo Nazário — Portfólio
 
-Site de portfólio de **Hugo Nazário**, Analista de Dados Pleno. Página única em
-React 19 + TypeScript, publicada no GitHub Pages, que reúne nove projetos de
-SQL, Python, Power BI e Machine Learning aplicados a telecom.
+Site de portfólio de **Hugo Nazário**, Analista de Dados Pleno. React 19 +
+TypeScript, publicado no GitHub Pages: a página inicial e três painéis que moram
+aqui dentro, [`/energia/`](https://hugonazario.com/energia/),
+[`/recompra/`](https://hugonazario.com/recompra/) e
+[`/banda-larga/`](https://hugonazario.com/banda-larga/). Os gráficos são SVG e
+canvas próprios, sem biblioteca, e cada painel lê o arquivo que o pipeline dele
+publica.
 
 **No ar:** https://hugonazario.com/
-
-![Portfólio](docs/img/site.png)
 
 ---
 
 ## O que este repositório tem de diferente
 
-O site **não é o portfólio inteiro** — ele é a capa de oito repositórios que
+O site **não é o portfólio inteiro** — ele é a capa de repositórios que
 vivem separados. Isso cria um problema que a maioria dos portfólios ignora: a
 capa envelhece sozinha, e ninguém percebe.
 
@@ -25,7 +27,7 @@ e recusa a publicação se, em qualquer repositório anunciado:
 - a última execução de CI não tiver passado;
 - o README não apontar de volta para o site;
 - a contagem de testes reivindicada pelo site não bater com a soma real dos
-  oito repositórios.
+  repositórios.
 
 A lista de projetos é **derivada**, nunca mantida à mão: apagar um cartão do
 site tira o repositório da conferência no mesmo commit. E a última regra existe
@@ -63,19 +65,22 @@ dele. O que o preflight de fato fazia nesta página foi portado explícito para
 portfolio/
 ├── index.html              — meta tags, Open Graph e og:image:alt (fonte da
 │                             contagem de testes que o site reivindica)
+├── energia/, recompra/, banda-larga/ — a página HTML de cada painel
 ├── vite.config.ts          — base do domínio e CSP injetada na build
 ├── public/
 │   ├── hugo-foto-v2.webp
-│   ├── og-card-v3.png      — cartão de compartilhamento, gerado por tools/
+│   ├── og-card-v6.png      — cartão de compartilhamento, gerado por tools/
 │   ├── favicon.svg
 │   ├── icons.svg
-│   └── telas/              — miniaturas dos projetos (7 pastas)
+│   └── telas/              — miniaturas dos projetos
+│   └── dados/              — cópia de reserva dos dados dos painéis
 ├── docs/img/               — imagens do README
 ├── tools/                  — ver seção abaixo
 ├── .github/workflows/
 │   └── deploy.yml          — conferência de alinhamento, build e Pages
 └── src/
     ├── main.tsx
+    ├── paineis/            — kit de gráficos e os três painéis
     ├── App.tsx
     ├── Index.tsx           — monta as seções na ordem da página
     ├── motion.ts           — movimento de rolagem (cabeçalhos, cartões,
@@ -83,7 +88,7 @@ portfolio/
     ├── index.css           — reset (o que restou do preflight do Tailwind)
     ├── theme.ts            — tokens: C, F, R, S
     ├── data/
-    │   ├── projects.ts     — os 9 cartões; fonte da conferência de repos
+    │   ├── projects.ts     — os cartões; fonte da conferência de repos
     │   └── content.ts      — textos de bio, serviços e experiência
     └── components/
         ├── GlobalStyles.tsx — classes hl-*, media queries e movimento
@@ -100,7 +105,6 @@ portfolio/
         └── ui/
             ├── SectionHead.tsx    — cabeçalho de seção
             ├── Telas.tsx          — miniatura navegável do projeto
-            ├── ArquiteturaHug.tsx — diagrama do projeto sem print público
             └── Marcas.tsx
 ```
 
@@ -113,7 +117,9 @@ refeitos quando o projeto muda.
 
 | Script | O que faz |
 |---|---|
-| `conferir_repos.py` | Confere se o site e os oito repositórios continuam alinhados. Roda no deploy. |
+| `conferir_repos.py` | Confere se o site e os repositórios anunciados continuam alinhados. Roda no deploy. |
+| `buscar_dados.py` | Traz os dados mais novos dos painéis no deploy; a cópia em `public/dados/` é a reserva. |
+| `capturar_paineis.py` | Fotografa `/energia/`, `/recompra/` e `/banda-larga/` para as miniaturas. |
 | `gerar_og.py` | Gera o cartão de compartilhamento 1200×630, lendo as provas do `og:image:alt`. |
 | `gerar_telas.py` | Monta as miniaturas navegáveis dos cartões de projeto. |
 | `capturar_pbix.ps1` | Grava as páginas de um relatório Power BI como PNG. |

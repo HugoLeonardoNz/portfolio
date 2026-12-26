@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parent.parent
-DESTINO = RAIZ / "public" / "og-card-v5.png"
+DESTINO = RAIZ / "public" / "og-card-v6.png"
 FOTO = RAIZ / "public" / "hugo-foto-v2.webp"
 
 W, H = 1200, 630
