@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parents[1]
 # Seções fotografadas, pela posição do h2 na página. -1 é o topo.
 # A primeira é a que o cartão mostra: sempre um gráfico, porque o título já está ao lado.
-TELAS = {"energia": [1, 0, 4, -1], "recompra": [1, 0, 3, -1], "banda-larga": [0, 1, 2, -1]}
+TELAS = {"anuncio": [0, 2, 1, -1], "energia": [1, 0, 4, -1], "recompra": [1, 0, 3, -1], "banda-larga": [0, 1, 2, -1]}
 
 
 class Quieto(http.server.SimpleHTTPRequestHandler):

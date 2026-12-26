@@ -1,0 +1,217 @@
+{
+ "feita_em": "2026-12-26",
+ "conferencias": 30,
+ "bateram": 30,
+ "itens": [
+  {
+   "item": "contagem: pessoas",
+   "publicado": 13979592,
+   "refeito": 13979600.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "contagem: tratados",
+   "publicado": 11882655,
+   "refeito": 11882700.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "contagem: controle",
+   "publicado": 2096937,
+   "refeito": 2096940.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "contagem: viram",
+   "publicado": 428212,
+   "refeito": 428212.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "contagem: visitas",
+   "publicado": 656929,
+   "refeito": 656929.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "contagem: conversoes",
+   "publicado": 40774,
+   "refeito": 40774.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "visita: taxa de viu",
+   "publicado": 0.414538,
+   "refeito": 0.414538,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "visita: taxa de nao_viu",
+   "publicado": 0.0353779,
+   "refeito": 0.0353779,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "visita: taxa de controle",
+   "publicado": 0.038201,
+   "refeito": 0.038201,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "visita: taxa de tratado",
+   "publicado": 0.0485434,
+   "refeito": 0.0485434,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "visita: creditadas ao anúncio",
+   "publicado": 177510,
+   "refeito": 177510.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "visita: efeito pela conta simples",
+   "publicado": 0.0103424,
+   "refeito": 0.0103424,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "visita: efeito em quem viu, conta simples",
+   "publicado": 0.286996,
+   "refeito": 0.286996,
+   "folga": 1e-05,
+   "ok": true
+  },
+  {
+   "item": "conversao: taxa de viu",
+   "publicado": 0.0537841,
+   "refeito": 0.0537841,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: taxa de nao_viu",
+   "publicado": 0.00130931,
+   "refeito": 0.00130931,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: taxa de controle",
+   "publicado": 0.00193759,
+   "refeito": 0.00193759,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: taxa de tratado",
+   "publicado": 0.00308946,
+   "refeito": 0.00308946,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: creditadas ao anúncio",
+   "publicado": 23031,
+   "refeito": 23031.0,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "conversao: efeito pela conta simples",
+   "publicado": 0.00115187,
+   "refeito": 0.00115187,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: efeito em quem viu, conta simples",
+   "publicado": 0.0319639,
+   "refeito": 0.0319639,
+   "folga": 1e-05,
+   "ok": true
+  },
+  {
+   "item": "visita: efeito ajustado, por regressão",
+   "publicado": 0.00745883,
+   "refeito": 0.00752748,
+   "folga": 0.0002513700000000003,
+   "ok": true
+  },
+  {
+   "item": "visita: efeito em quem viu, por regressão",
+   "publicado": 0.211609,
+   "refeito": 0.212925,
+   "folga": 0.007097000000000006,
+   "ok": true
+  },
+  {
+   "item": "visita: causadas pelo anúncio, por regressão",
+   "publicado": 90613.5,
+   "refeito": 91177.1,
+   "folga": 3038.899999999994,
+   "ok": true
+  },
+  {
+   "item": "visita: efeito no melhor décimo, por regressão",
+   "publicado": 0.0578067,
+   "refeito": 0.0575448,
+   "folga": 0.0018143000000000013,
+   "ok": true
+  },
+  {
+   "item": "visita: curva fecha no efeito total",
+   "publicado": 0.00745883,
+   "refeito": 0.00745883,
+   "folga": 1e-06,
+   "ok": true
+  },
+  {
+   "item": "conversao: efeito ajustado, por regressão",
+   "publicado": 0.0010013,
+   "refeito": 0.000986895,
+   "folga": 6.683749999999999e-05,
+   "ok": true
+  },
+  {
+   "item": "conversao: efeito em quem viu, por regressão",
+   "publicado": 0.0284072,
+   "refeito": 0.0279157,
+   "folga": 0.0018933500000000002,
+   "ok": true
+  },
+  {
+   "item": "conversao: causadas pelo anúncio, por regressão",
+   "publicado": 12164.3,
+   "refeito": 11953.8,
+   "folga": 810.8000000000002,
+   "ok": true
+  },
+  {
+   "item": "conversao: efeito no melhor décimo, por regressão",
+   "publicado": 0.00758092,
+   "refeito": 0.00735736,
+   "folga": 0.0005650650000000004,
+   "ok": true
+  },
+  {
+   "item": "conversao: curva fecha no efeito total",
+   "publicado": 0.0010013,
+   "refeito": 0.0010013,
+   "folga": 1e-06,
+   "ok": true
+  }
+ ]
+}
