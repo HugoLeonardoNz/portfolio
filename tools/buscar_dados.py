@@ -23,6 +23,7 @@ PAINEIS = {
     "energia": ("energia-cortada", {"saida/energia.json": "energia.json", "saida/serie.bin": "serie.bin", **LOG}),
     "recompra": ("recompra-ecommerce", {"saida/recompra.json": "recompra.json", **LOG}),
     "anuncio": ("anuncio-incremental", {"saida/anuncio.json": "anuncio.json", "observabilidade/auditoria.json": "auditoria.json"}),
+    "empresas": ("vida-das-empresas", {"saida/ouro.json": "ouro.json", "observabilidade/auditoria.json": "auditoria.json"}),
     "banda-larga": ("banda-larga-pipeline", {"saida/banda-larga.json": "banda-larga.json", "saida/malha.bin": "malha.bin", **LOG}),
 }
 

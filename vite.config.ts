@@ -47,5 +47,5 @@ export default defineConfig({
   base: '/',
   // Cada painel é uma página própria (/energia/): endereço que se manda num link,
   // e quem abre a home não baixa o código dos painéis.
-  build: { rollupOptions: { input: { home: 'index.html', energia: 'energia/index.html', recompra: 'recompra/index.html', anuncio: 'anuncio/index.html', bandaLarga: 'banda-larga/index.html' } } },
+  build: { rollupOptions: { input: { home: 'index.html', energia: 'energia/index.html', recompra: 'recompra/index.html', anuncio: 'anuncio/index.html', empresas: 'empresas/index.html', bandaLarga: 'banda-larga/index.html' } } },
 })

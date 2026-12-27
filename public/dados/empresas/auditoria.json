@@ -1,0 +1,777 @@
+{
+ "feita_em": "2026-12-26",
+ "conferencias": 110,
+ "bateram": 110,
+ "itens": [
+  {
+   "item": "linhas lidas",
+   "publicado": 74791846,
+   "refeito": 74791846,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "empresas",
+   "publicado": 65365890,
+   "refeito": 65365890,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "empresas estudadas",
+   "publicado": 49628176,
+   "refeito": 49628176,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 01, demais",
+   "publicado": 14380,
+   "refeito": 14380,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 02, demais",
+   "publicado": 7566162,
+   "refeito": 7566162,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 03, demais",
+   "publicado": 110454,
+   "refeito": 110454,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 04, demais",
+   "publicado": 1548906,
+   "refeito": 1548906,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 08, demais",
+   "publicado": 3171762,
+   "refeito": 3171762,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 01, mei",
+   "publicado": 31351,
+   "refeito": 31351,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 02, mei",
+   "publicado": 16088924,
+   "refeito": 16088924,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 03, mei",
+   "publicado": 25817,
+   "refeito": 25817,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 04, mei",
+   "publicado": 4798982,
+   "refeito": 4798982,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "situação 08, mei",
+   "publicado": 16271438,
+   "refeito": 16271438,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "baixas em 2008-12-31, motivo 71",
+   "publicado": 3184691,
+   "refeito": 3184691,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "baixas em 2018-02-01, motivo 67",
+   "publicado": 1370849,
+   "refeito": 1370849,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "baixas em 2015-02-09, motivo 73",
+   "publicado": 835927,
+   "refeito": 835927,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "baixas em 2000-02-25, motivo 01",
+   "publicado": 38377,
+   "refeito": 38377,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "baixas em 2021-12-31, motivo 75",
+   "publicado": 30106,
+   "refeito": 30106,
+   "folga": 0.0,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 12 meses",
+   "publicado": 0.9506157856733728,
+   "refeito": 0.9506157391753346,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 24 meses",
+   "publicado": 0.9007067742077259,
+   "refeito": 0.9007066771994069,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 36 meses",
+   "publicado": 0.8589807974164991,
+   "refeito": 0.8589806593408073,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 60 meses",
+   "publicado": 0.7897869384822869,
+   "refeito": 0.789786757621625,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 84 meses",
+   "publicado": 0.7295079389867476,
+   "refeito": 0.7295077429091612,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 120 meses",
+   "publicado": 0.6541633436981769,
+   "refeito": 0.6541631031883522,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, demais: vivas aos 180 meses",
+   "publicado": 0.5589547223405384,
+   "refeito": 0.5589543681223067,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 12 meses",
+   "publicado": 0.831570803517951,
+   "refeito": 0.8315706261726122,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 24 meses",
+   "publicado": 0.751053550839392,
+   "refeito": 0.7510533062041327,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 36 meses",
+   "publicado": 0.6917881517136896,
+   "refeito": 0.6917878649400153,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 60 meses",
+   "publicado": 0.581767073827537,
+   "refeito": 0.5817667459280712,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 84 meses",
+   "publicado": 0.48801910276510985,
+   "refeito": 0.48801874740434287,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 120 meses",
+   "publicado": 0.4004921441298542,
+   "refeito": 0.40049174229173556,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "cadastro, mei: vivas aos 180 meses",
+   "publicado": 0.30462583634085183,
+   "refeito": 0.3046252403090601,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 12 meses",
+   "publicado": 0.9455037477666499,
+   "refeito": 0.9455036624236308,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 24 meses",
+   "publicado": 0.8844117024203377,
+   "refeito": 0.8844115291587059,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 36 meses",
+   "publicado": 0.8242112725075972,
+   "refeito": 0.8242109902504619,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 60 meses",
+   "publicado": 0.7115079737991994,
+   "refeito": 0.7115075742343403,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 84 meses",
+   "publicado": 0.5969529163804083,
+   "refeito": 0.5969522316149005,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 120 meses",
+   "publicado": 0.4724685799804485,
+   "refeito": 0.4724674067831115,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais: vivas aos 180 meses",
+   "publicado": 0.3171629632770634,
+   "refeito": 0.3171575482969938,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 12 meses",
+   "publicado": 0.8266063958652808,
+   "refeito": 0.8266062187686793,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 24 meses",
+   "publicado": 0.7107530605242203,
+   "refeito": 0.7107528224073052,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 36 meses",
+   "publicado": 0.5872332082760913,
+   "refeito": 0.5872329548560922,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 60 meses",
+   "publicado": 0.43612059936147474,
+   "refeito": 0.43612028015042126,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 84 meses",
+   "publicado": 0.3329732114286492,
+   "refeito": 0.33297262122624854,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 120 meses",
+   "publicado": 0.2338498024289617,
+   "refeito": 0.23384844142802005,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei: vivas aos 180 meses",
+   "publicado": 0.12912203760830274,
+   "refeito": 0.12911868431984108,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2025: vivas aos 12 meses",
+   "publicado": 0.7515478062635434,
+   "refeito": 0.7515478062635434,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2021: vivas aos 12 meses",
+   "publicado": 0.8517691580064826,
+   "refeito": 0.8517691580064825,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2024: vivas aos 12 meses",
+   "publicado": 0.7647267088356002,
+   "refeito": 0.7647267088356001,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2022: vivas aos 12 meses",
+   "publicado": 0.8186268532740136,
+   "refeito": 0.8186268532740135,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2023: vivas aos 12 meses",
+   "publicado": 0.787332325729412,
+   "refeito": 0.787332325729412,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2020: vivas aos 12 meses",
+   "publicado": 0.870396925852098,
+   "refeito": 0.8703969258520983,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2021: vivas aos 24 meses",
+   "publicado": 0.7178883459583951,
+   "refeito": 0.7178883459583951,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2019: vivas aos 12 meses",
+   "publicado": 0.869317828556428,
+   "refeito": 0.8693178285564277,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2020: vivas aos 24 meses",
+   "publicado": 0.7809696147462083,
+   "refeito": 0.7809696147462085,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2023: vivas aos 24 meses",
+   "publicado": 0.6877768265966262,
+   "refeito": 0.6877768265966263,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2019: vivas aos 24 meses",
+   "publicado": 0.7865726768130956,
+   "refeito": 0.7865726768130953,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, ano 2022: vivas aos 24 meses",
+   "publicado": 0.6536916565995835,
+   "refeito": 0.6536916565995833,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 47: vivas aos 12 meses",
+   "publicado": 0.8333112888871366,
+   "refeito": 0.8333111765967026,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 47: vivas aos 24 meses",
+   "publicado": 0.7125827891212382,
+   "refeito": 0.7125826278208145,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 47: vivas aos 36 meses",
+   "publicado": 0.5862816278282865,
+   "refeito": 0.5862814469391111,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 56: vivas aos 12 meses",
+   "publicado": 0.819091797446188,
+   "refeito": 0.8190916483144272,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 43: vivas aos 12 meses",
+   "publicado": 0.8730372411444766,
+   "refeito": 0.8730371237491854,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 47: vivas aos 60 meses",
+   "publicado": 0.4240156443412452,
+   "refeito": 0.4240154108307148,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 96: vivas aos 12 meses",
+   "publicado": 0.8804973483089115,
+   "refeito": 0.8804972224189657,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 56: vivas aos 24 meses",
+   "publicado": 0.6923189860478078,
+   "refeito": 0.6923187906156977,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais, divisao 47: vivas aos 12 meses",
+   "publicado": 0.9408953142097073,
+   "refeito": 0.9408952410573028,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 96: vivas aos 24 meses",
+   "publicado": 0.7860908345008166,
+   "refeito": 0.7860906852529616,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, divisao 43: vivas aos 24 meses",
+   "publicado": 0.7652813965129828,
+   "refeito": 0.76528120688948,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais, divisao 47: vivas aos 24 meses",
+   "publicado": 0.8732973039279275,
+   "refeito": 0.8732971566099624,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf SP: vivas aos 12 meses",
+   "publicado": 0.8193168272894578,
+   "refeito": 0.8193166222557875,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf SP: vivas aos 24 meses",
+   "publicado": 0.7037363709667946,
+   "refeito": 0.7037360923904482,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf SP: vivas aos 36 meses",
+   "publicado": 0.5808573681763052,
+   "refeito": 0.5808570812391003,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais, uf SP: vivas aos 12 meses",
+   "publicado": 0.9477679290028059,
+   "refeito": 0.9477678837753447,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf MG: vivas aos 12 meses",
+   "publicado": 0.8229578534328477,
+   "refeito": 0.8229576423513861,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf RJ: vivas aos 12 meses",
+   "publicado": 0.8461426276725437,
+   "refeito": 0.8461425136691192,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais, uf SP: vivas aos 24 meses",
+   "publicado": 0.8857085259648294,
+   "refeito": 0.8857084342227122,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf SP: vivas aos 60 meses",
+   "publicado": 0.43135833955404124,
+   "refeito": 0.4313580177088055,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf MG: vivas aos 24 meses",
+   "publicado": 0.7082278558851078,
+   "refeito": 0.7082275988295318,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, demais, uf SP: vivas aos 36 meses",
+   "publicado": 0.8265668777076027,
+   "refeito": 0.8265667536840174,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf RJ: vivas aos 24 meses",
+   "publicado": 0.732212125067156,
+   "refeito": 0.732211978969793,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade, mei, uf MG: vivas aos 36 meses",
+   "publicado": 0.5918284079470779,
+   "refeito": 0.591828116905104,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 12 meses",
+   "publicado": 0.8956866330541418,
+   "refeito": 0.8956865698444418,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 24 meses",
+   "publicado": 0.8299602748973325,
+   "refeito": 0.8299601437838914,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 36 meses",
+   "publicado": 0.7685326434391534,
+   "refeito": 0.7685324365691711,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 60 meses",
+   "publicado": 0.66439793096039,
+   "refeito": 0.6643976634319848,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 84 meses",
+   "publicado": 0.5786050145598575,
+   "refeito": 0.5786047496697447,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 120 meses",
+   "publicado": 0.47826669215909307,
+   "refeito": 0.4782663985560257,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, demais: vivas aos 180 meses",
+   "publicado": 0.3633503087987159,
+   "refeito": 0.3633499143935632,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 12 meses",
+   "publicado": 0.7103535537293904,
+   "refeito": 0.7103533535204147,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 24 meses",
+   "publicado": 0.6086216050846359,
+   "refeito": 0.6086213263243327,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 36 meses",
+   "publicado": 0.5291241861583292,
+   "refeito": 0.5291238732324095,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 60 meses",
+   "publicado": 0.41912858917550544,
+   "refeito": 0.4191282294025288,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 84 meses",
+   "publicado": 0.33839057886793755,
+   "refeito": 0.33839020360734073,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 120 meses",
+   "publicado": 0.2545399556334975,
+   "refeito": 0.25453957335968896,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "atividade_60, mei: vivas aos 180 meses",
+   "publicado": 0.16321318562285939,
+   "refeito": 0.16321272015481422,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 12 meses",
+   "publicado": 0.9504729413599272,
+   "refeito": 0.9504729090586279,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 24 meses",
+   "publicado": 0.9000753882013113,
+   "refeito": 0.9000753194742785,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 36 meses",
+   "publicado": 0.8572569125573589,
+   "refeito": 0.8572568292212928,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 60 meses",
+   "publicado": 0.7840389880493576,
+   "refeito": 0.784038894280804,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 84 meses",
+   "publicado": 0.7164629537176181,
+   "refeito": 0.7164629838422955,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 120 meses",
+   "publicado": 0.6235052969945476,
+   "refeito": 0.6235055053672265,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, demais: vivas aos 180 meses",
+   "publicado": 0.4909898411673371,
+   "refeito": 0.4909910761685419,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 12 meses",
+   "publicado": 0.83144873331301,
+   "refeito": 0.8314485467904132,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 24 meses",
+   "publicado": 0.7494845538061259,
+   "refeito": 0.7494842660700827,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 36 meses",
+   "publicado": 0.6840793842689894,
+   "refeito": 0.6840789975357532,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 60 meses",
+   "publicado": 0.5762528733131259,
+   "refeito": 0.5762524148557776,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 84 meses",
+   "publicado": 0.48912016341261466,
+   "refeito": 0.48911987827520187,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 120 meses",
+   "publicado": 0.38841079995510625,
+   "refeito": 0.38841107591616675,
+   "folga": 0.002,
+   "ok": true
+  },
+  {
+   "item": "sem_limpezas, mei: vivas aos 180 meses",
+   "publicado": 0.2604199271438087,
+   "refeito": 0.2604211413768449,
+   "folga": 0.002,
+   "ok": true
+  }
+ ]
+}

@@ -39,7 +39,17 @@ export const PROJECTS: Project[] = [
     telas: { slug: "energia", total: 4 },
   },
   {
-    id: 2, title: "O anúncio funcionou?",
+    id: 2, title: "Quanto tempo vive uma empresa?",
+    tipo: "Spark e Delta · 75 milhões de linhas",
+    dado: "Receita Federal · observado",
+    description: "Cinco anos depois de abrir, 44 em cada 100 MEIs seguem em atividade; o cadastro oficial faz parecer 58. O pipeline lê o CNPJ inteiro, separa morte de limpeza de cadastro e mede a vida de 50 milhões de empresas.",
+    tags: ["PySpark", "Delta Lake", "Python", "React"],
+    githubUrl: "https://github.com/HugoLeonardoNz/vida-das-empresas",
+    painel: "/empresas/",
+    telas: { slug: "empresas", total: 4 },
+  },
+  {
+    id: 3, title: "O anúncio funcionou?",
     tipo: "Causa e efeito · painel com simulador",
     dado: "Criteo · experimento real",
     description: "De cada 100 conversões creditadas a um anúncio, só 53 foram causadas por ele. A conta usa um experimento com 14 milhões de pessoas, descobre que o próprio sorteio estava torto, corrige e mostra para quem vale anunciar.",
@@ -49,7 +59,7 @@ export const PROJECTS: Project[] = [
     telas: { slug: "anuncio", total: 4 },
   },
   {
-    id: 3, title: "Quem volta a comprar",
+    id: 4, title: "Quem volta a comprar",
     tipo: "Modelo de recompra · painel",
     dado: "E-commerce · observado",
     description: "Um milhão de linhas de venda de uma loja online. O modelo previu 7.584 compras para seis meses que nunca viu, e aconteceram 7.736. O painel também mostra onde uma lista simples quase empata com ele.",
@@ -59,7 +69,7 @@ export const PROJECTS: Project[] = [
     telas: { slug: "recompra", total: 4 },
   },
   {
-    id: 4, title: "Quem ligou o Brasil",
+    id: 5, title: "Quem ligou o Brasil",
     tipo: "Pipeline semanal · mapa por município",
     dado: "Anatel · observado",
     description: "Quem levou fibra a cada município e onde uma empresa só domina. São 48 milhões de linhas, baixando apenas o que mudou num zip de 1 GB, com o total batendo com o oficial em todos os meses desde 2019.",
@@ -69,7 +79,7 @@ export const PROJECTS: Project[] = [
     telas: { slug: "banda-larga", total: 4 },
   },
   {
-    id: 5, title: "Conectores de API",
+    id: 6, title: "Conectores de API",
     tipo: "Engenharia de dados · API para PostgreSQL",
     dado: "Sintético · API simulada",
     description: "Sincronização que aguenta o que dá errado: queda no meio da carga, campo renomeado sem aviso, limite de requisições, número corrigido depois. Cada garantia aponta para o teste que falha se ela quebrar.",
